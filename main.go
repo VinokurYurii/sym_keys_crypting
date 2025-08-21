@@ -1,9 +1,11 @@
 package main
 
 import (
+	"bufio"
 	"errors"
 	"flag"
 	"fmt"
+	"os"
 	"sym_key/processor"
 	"sym_key/utils"
 )
@@ -24,7 +26,12 @@ func main() {
 
 		fmt.Println(string(decriptedBytes))
 	} else if *cipherMode {
+		reader := bufio.NewReader(os.Stdin)
 
+		fmt.Print("Enter full sentence: ")
+		sentence, _ := reader.ReadString('\n')
+		err := processor.Encrypt(sentence)
+		utils.HaltOnErr(err)
 	} else {
 		utils.HaltOnErr(errors.New("unknow mode"))
 	}
