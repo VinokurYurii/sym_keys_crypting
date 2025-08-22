@@ -40,6 +40,8 @@ func Encrypt(data string) error {
 	if err != nil {
 		return err
 	}
+
+	return nil
 }
 
 func saveToFile(encryptedData, nonce, salt []byte) error {
