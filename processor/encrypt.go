@@ -1,6 +1,9 @@
 package processor
 
-import "errors"
+import (
+	"crypto/rand"
+	"errors"
+)
 
 func Encrypt(data string) error {
 	passPhrase, err := GetPassPhrase()
@@ -9,4 +12,13 @@ func Encrypt(data string) error {
 		return err
 	}
 	return errors.New("some error")
+}
+
+func makeSalt() ([]byte, error) {
+	salt := make([]byte, 16)
+	if _, err := rand.Read(salt); err != nil {
+		return nil, err
+	}
+
+	return salt, nil
 }
