@@ -1,11 +1,35 @@
 package processor
 
 import (
+	"crypto/aes"
+	"crypto/cipher"
 	"fmt"
 	"os"
 
+	"golang.org/x/crypto/argon2"
 	"golang.org/x/term"
 )
+
+type EncryptedPackage struct {
+	Nonce         []byte
+	Salt          []byte
+	EncryptedData []byte
+}
+
+func MakeCrypterFrom(key []byte) (cipher.AEAD, error) {
+	block, err := aes.NewCipher(key)
+	if err != nil {
+		return nil, err
+	}
+
+	return cipher.NewGCM(block)
+}
+
+func DeriveKeyFrom(passPhrase, salt []byte) ([]byte, error) {
+	key := argon2.IDKey(passPhrase, salt, 1, 64*1024, 4, 32)
+
+	return key, nil
+}
 
 func GetPassPhrase() ([]byte, error) {
 	println("Enter passphrase:")
